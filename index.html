@@ -73,6 +73,7 @@ h1 span{color:var(--red)}
 /* map */
 #map{position:relative;z-index:1;background:#eeeae4}
 .leaflet-container{font:inherit}
+.tiles{filter:saturate(.55) contrast(.95) brightness(1.03)}
 .leaflet-control-attribution{font-size:11px}
 .mk{width:14px;height:14px;border-radius:50%;background:#fff;border:2.5px solid var(--red);box-shadow:0 1px 3px rgba(0,0,0,.35);display:grid;place-items:center;font-size:0;font-weight:800;color:var(--ink);transition:transform .12s}
 .mk.open{background:var(--red);border-color:#fff}
@@ -167,9 +168,9 @@ $('dist').innerHTML = '<option value="">Alle Bezirke</option>' + dists.map((d) =
 // map
 const map = L.map('map', { zoomControl: false, attributionControl: true, minZoom: 10, maxZoom: 19 }).setView([52.505, 13.40], 11);
 L.control.zoom({ position: 'bottomright' }).addTo(map);
-L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
-  subdomains: 'abcd', maxZoom: 19,
-  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>-Mitwirkende &copy; <a href="https://carto.com/attributions">CARTO</a>'
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  maxZoom: 19, className: 'tiles',
+  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>-Mitwirkende'
 }).addTo(map);
 map.attributionControl.setPrefix(false);
 const bigAt = 13;
@@ -211,7 +212,7 @@ function renderList(vis) {
     h += '<button class="item' + (st.sel === m.no ? ' on' : '') + '" data-no="' + m.no + '">' +
       '<span class="no' + (m.open ? ' open' : m.status === 'past' ? ' past' : '') + '">' + m.no + '</span>' +
       '<span><b>' + esc(m.n) + '</b><span class="meta">' + esc(m.b) + ' · <span class="' + stCls(m) + '">' + stText(m) + '</span>' + (m.f === 'yes' ? ' · Eintritt frei' : '') + '</span></span>' +
-      (m.p ? '<img class="thumb" loading="lazy" alt="" src="' + esc(m.p.src.replace('/1280px-', '/160px-')) + '">' : '') +
+      (m.p ? '<img class="thumb" loading="lazy" alt="" src="' + esc(m.p.src.replace('/1280px-', '/250px-')) + '">' : '') +
       '</button>';
   }
   $('list').innerHTML = h;
